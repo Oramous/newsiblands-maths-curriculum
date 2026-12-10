@@ -118,6 +118,18 @@ margin-bottom:15px;
 background:var(--green);
 }
 
+.hero-card{
+    background:#f7f7f7;
+    border-radius:10px;
+    padding:15px;
+    margin-bottom:20px;
+}
+
+.hero-card h4{
+    margin-bottom:10px;
+    color:#003B5C;
+}
+    
 .achievement{
 background:var(--blue);
 }
@@ -1078,22 +1090,32 @@ ${item.Target}
 
 <div class="content">
 
-<h3 style="
-margin:0 0 15px 0;
-color:#003B5C;
-font-size:22px;
+<div style="
+font-size:15px;
+font-weight:600;
+color:#666;
+margin-bottom:15px;
+text-transform:uppercase;
+letter-spacing:1px;
 ">
 ${item.Pathway}
-</h3>
+</div>
 ${
 item.Breakdown
 ?
 `
-<p><strong>📖 What this means</strong></p>
 
-<div class="section-content">
+<div class="hero-card">
+
+<h4>📖 What this means</h4>
+
 <p>${item.Breakdown}</p>
+
 </div>
+`
+:
+''
+}
 `
 :
 ''
@@ -1155,7 +1177,7 @@ ${item.Activities || item['WR Block']
 ? `
 <div class="guidance-card">
 
-<h4>🎲 Activities & White Rose Guidance</h4>
+<h4>🎲 Activities</h4>
 
 ${item.Activities
 ? `
@@ -1172,6 +1194,14 @@ ${item.Activities
 ${item['WR Block']
 ? `
 <hr style="margin:10px 0;">
+
+<h4 style="
+margin-top:10px;
+margin-bottom:10px;
+color:#003B5C;
+">
+📖 White Rose Guidance
+</h4>
 
 ${(() => {
 

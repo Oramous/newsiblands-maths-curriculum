@@ -1123,7 +1123,9 @@ ${
 item.Emerging || item.Developing || item.Secure
 ?
 `
-<p><strong>✔️ Assessment Guidance</strong></p>
+<div class="hero-card">
+
+<h4>✔️ Assessment Guidance</h4>
 
 <table class="assessment-table">
 
@@ -1162,12 +1164,16 @@ ${(item.Secure || '')
 </tr>
 
 </table>
+
+</div>
 `
 :
 ''
 }
 
-<p><strong>🧑‍🏫 Teaching Guidance</strong></p>
+<h4 style="margin-bottom:15px;color:#003B5C;">
+🧑‍🏫 Teaching Guidance
+</h4>
 
 <div class="guidance-grid">
 
@@ -1343,7 +1349,10 @@ ${
 item['Long term EHCP Target']
 ?
 `
-<p><strong>🧩 Long Term EHCP Targets</strong></p>
+<div class="hero-card">
+
+<h4>🧩 Long Term EHCP Targets</h4>
+
 <div class="section-content">
 
 ${
@@ -1428,14 +1437,18 @@ Stage ${x.Level} - ${x.Target}
 
 </div>
 
+</div>
+
 `
 :
 ''
 }
 
-<p><strong>🚀 Next Steps</strong></p>
+<div class="hero-card">
 
-<div class="section-content">
+<h4>🚀 Next Steps</h4>
+
+<div class="guidance-grid">
 
 ${(() => {
 
@@ -1487,12 +1500,15 @@ a.Target.localeCompare(b.Target)
 
 forwards.sort((a,b) =>
 a.Target.localeCompare(b.Target)
-);    
-    
+);
+
 if(sideways.length){
 
 html += `
-<p><strong>➡️ Sideways</strong></p>
+<div class="guidance-card">
+
+<h4>➡️ Sideways</h4>
+
 <ul>
 `;
 
@@ -1523,14 +1539,21 @@ ${target.Target}
 
 });
 
-html += '</ul>';
+html += `
+</ul>
+
+</div>
+`;
 
 }
 
 if(forwards.length){
 
 html += `
-<p><strong>⬆️ Forwards</strong></p>
+<div class="guidance-card">
+
+<h4>⬆️ Forwards</h4>
+
 <ul>
 `;
 
@@ -1553,7 +1576,11 @@ ${target.Target}
 
 });
 
-html += '</ul>';
+html += `
+</ul>
+
+</div>
+`;
 
 }
 
@@ -1561,6 +1588,7 @@ return html;
 
 })()}
 
+</div>
 </div>
 </div>
 

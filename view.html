@@ -88,6 +88,10 @@ cursor:pointer;
 padding:20px;
 }
 
+.assessment-table td div{
+    margin-bottom:8px;
+}
+    
 .section-title{
 margin-top:15px;
 color:var(--navy);
@@ -386,6 +390,67 @@ margin-bottom:20px;
     margin-left:22px;
     margin-top:4px;
 }    
+
+.assessment-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+    margin-bottom:20px;
+}
+
+.assessment-table th{
+    background:#003B5C;
+    color:white;
+    padding:10px;
+    text-align:left;
+}
+
+.assessment-table td{
+    border:1px solid #ddd;
+    padding:12px;
+    vertical-align:top;
+    width:33.3%;
+    background:white;
+}
+
+.guidance-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:15px;
+    margin-top:15px;
+    margin-bottom:15px;
+}
+
+.guidance-card{
+    background:#f7f7f7;
+    border-radius:10px;
+    padding:15px;
+}
+
+.guidance-card h4{
+    margin-bottom:10px;
+    color:#003B5C;
+}
+
+.taught-in-badge{
+    display:inline-block;
+    background:#e6f2fb;
+    color:#003B5C;
+    padding:6px 12px;
+    border-radius:20px;
+    margin:4px;
+    font-weight:bold;
+}
+
+.resource-finder-link{
+    display:inline-block;
+    margin-top:10px;
+    padding:8px 12px;
+    background:#003B5C;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+}
     
 </style>
 
@@ -990,8 +1055,8 @@ if(item.Pathway.toLowerCase().includes('celebr')){
     pathwayClass = 'celebration';
 }
 
-const cycleMatch =
-cycleInfo.find(c =>
+const cycleMatches =
+cycleInfo.filter(c =>
 
 (c.Pathway || '').trim() === (item.Pathway || '').trim()
 &&
@@ -1039,251 +1104,185 @@ item.Emerging || item.Developing || item.Secure
 `
 <p><strong>✔️ Assessment Guidance</strong></p>
 
-${
-item.Emerging
-?
-`
-<div class="assessment-level">
-<p><strong>🟢 Emerging</strong></p>
-<p>${item.Emerging}</p>
-</div>
-`
-:
-''
-}
+<table class="assessment-table">
 
-${
-item.Developing
-?
-`
-<div class="assessment-level">
-<p><strong>🟡 Developing</strong></p>
-<p>${item.Developing}</p>
-</div>
-`
-:
-''
-}
+<tr>
+<th>🟢 Emerging</th>
+<th>🟡 Developing</th>
+<th>🔵 Secure</th>
+</tr>
 
-${
-item.Secure
-?
-`
-<div class="assessment-level">
-<p><strong>🔵 Secure</strong></p>
-<p>${item.Secure}</p>
-</div>
-`
-:
-''
-}
-`
-:
-''
-}
+<tr>
 
-${
-item.Activities
-?
-`
-<p><strong>🎲 Suggested Activities</strong></p>
-<div class="section-content">
-<ul>
-${
-item.Activities
-.split("|")
-.map(x => `<li>${x.trim()}</li>`)
-.join("")
-}
-</ul>
-</div>
-`
-:
-''
-}
-
-${
-item.Vocab
-?
-`
-<p><strong>🗣 Vocabulary</strong></p>
-
-<div class="section-content">
-<p>${item.Vocab.split('|').join(', ')}</p>
-</div>
-`
-:
-''
-}
-
-${
-item.Resources
-?
-`
-<p><strong>📚 Resources</strong></p>
-<div class="section-content">
-<p>${item.Resources}</p>
-</div>
-`
-:
-''
-}
-
-${
-item['Natural Opportunities']
-?
-`
-<p><strong>🏫 Natural Opportunities Across the School Day</strong></p>
-
-<div class="section-content">
-
-<ul>
-
-${
-item['Natural Opportunities']
+<td>
+${(item.Emerging || '')
 .split('|')
-.map(x =>
-`<li>${x.trim()}</li>`
-)
-.join('')
+.filter(x => x.trim())
+.map(x => `<div>• ${x.trim()}</div>`)
+.join('')}
+</td>
+
+<td>
+${(item.Developing || '')
+.split('|')
+.filter(x => x.trim())
+.map(x => `<div>• ${x.trim()}</div>`)
+.join('')}
+</td>
+
+<td>
+${(item.Secure || '')
+.split('|')
+.filter(x => x.trim())
+.map(x => `<div>• ${x.trim()}</div>`)
+.join('')}
+</td>
+
+</tr>
+
+</table>
+`
+:
+''
 }
 
+<p><strong>🧑‍🏫 Teaching Guidance</strong></p>
+
+<div class="guidance-grid">
+
+${item.Activities || item['WR Block']
+? `
+<div class="guidance-card">
+
+<h4>🎲 Activities & White Rose Guidance</h4>
+
+${item.Activities
+? `
+<ul>
+${item.Activities
+.split('|')
+.map(x => `<li>${x.trim()}</li>`)
+.join('')}
 </ul>
-
-</div>
 `
-:
-''
+: ''
 }
 
-${
-item['WR Year']
-?
-`
-<p><strong>📚 National Curriculum Equivalent Stage</strong></p>
+${item['WR Block']
+? `
+<hr style="margin:10px 0;">
 
-<div class="section-content">
+${(() => {
 
-<p>${item['WR Year']}</p>
+const blocks =
+(item['WR Block'] || '')
+.split('|');
 
-</div>
-`
-:
-''
-}
+const links =
+(item['WR Link'] || '')
+.split('|');
 
-${
-item['WR Block']
-?
-`
-<p><strong>📖 White Rose Resources</strong></p>
+const steps =
+(item['WR Step'] || '')
+.split('|');
 
-<div class="section-content">
+let html='';
 
-${
-(() => {
-
-const blocks = (item['WR Block'] || '').split('|').map(x => x.trim());
-const steps = item['WR Step'] || '';
-const links = (item['WR Link'] || '').split('|').map(x => x.trim());
-
-let html = '';
-
-for(let i = 0; i < blocks.length; i++){
+for(let i=0;i<blocks.length;i++){
 
 html += `
-
 <p>
 
-<a
-href="${links[i] || ''}"
-target="_blank"
-style="
-color:#0077B6;
-text-decoration:underline;
-font-weight:bold;
-">
+<a href="${links[i] || ''}"
+target="_blank">
 
 ${blocks[i]}
 
 </a>
 
-</p>
+<br>
 
-<p>
-
-<strong>Suggested Sections:</strong>
-
-${steps.split('|').join(', ')}
+<small>
+${steps[i] || ''}
+</small>
 
 </p>
-
 `;
 
 }
 
 return html;
 
-})()
-}
+})()}
+`
+: ''}
 
 </div>
 `
-:
-''
-}
+: ''}
 
-${
-item.Misconceptions
-?
-`
-<p><strong>⚠️ Common Misconceptions</strong></p>
-<div class="section-content">
-<p>${item.Misconceptions}</p>
+${item.Vocab
+? `
+<div class="guidance-card">
+
+<h4>🗣 Vocabulary</h4>
+
+${item.Vocab.split('|').join(', ')}
+
 </div>
 `
-:
-''
-}
+: ''}
 
-${
-item['Linked EHCP Areas']
-?
-`
-<p><strong>🔗 Linked EHCP Areas</strong></p>
+${item['Natural Opportunities']
+? `
+<div class="guidance-card">
 
-<div class="section-content">
+<h4>🏫 Natural Opportunities</h4>
+
 <ul>
-${
-item['Linked EHCP Areas']
+
+${item['Natural Opportunities']
 .split('|')
-.map(area =>
-`<li>${area.trim()}</li>`
-)
-.join('')
-}
+.map(x => `<li>${x.trim()}</li>`)
+.join('')}
+
 </ul>
+
 </div>
 `
-:
-''
-}
+: ''}
+
+${item.Misconceptions
+? `
+<div class="guidance-card">
+
+<h4>⚠️ Common Misconceptions</h4>
+
+${item.Misconceptions}
+
+</div>
+`
+: ''}
 
 ${
-cycleMatch
+item.Resources
 ?
 `
-<p><strong>📅 Curriculum Cycle</strong></p>
+<div class="guidance-card">
 
-<div class="section-content">
+<h4>📚 Resources</h4>
 
-<p>
-Cycle ${cycleMatch.Cycle}
-</p>
+<p>${item.Resources}</p>
 
-<p>
-Term ${cycleMatch.Term}
-</p>
+<br>
+
+<a
+class="resource-finder-link"
+href="Resource-Finder.html?statement=${encodeURIComponent(item.Target)}">
+
+🔍 Search Resource Finder
+
+</a>
 
 </div>
 `
@@ -1291,6 +1290,25 @@ Term ${cycleMatch.Term}
 ''
 }
 
+${cycleMatches.length
+? `
+<div class="guidance-card">
+
+<h4>📅 Taught In</h4>
+
+${cycleMatches.map(c =>
+
+`<span class="taught-in-badge">
+Cycle ${c.Cycle} - Term ${c.Term}
+</span>`
+
+).join('')}
+
+</div>
+`
+: ''}
+
+</div>
 
 ${
 item['Long term EHCP Target']
